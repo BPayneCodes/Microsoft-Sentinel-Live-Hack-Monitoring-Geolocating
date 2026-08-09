@@ -1,15 +1,18 @@
 # 🛡️ SOC Analyst Project — Live Threat Logging/Hunting
 
-<p align="center">
-  <img src="https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif" width="500">
-</p>
+## 📑 Project Navigation
 
-<p align="center">
-  <strong>Security Monitoring • Threat Detection • Incident Response • Threat Hunting</strong>
-</p>
-
+| Section | Description |
+|---|---|
+| 📌 Overview| Project objectives and visualization |
+| 🏗️ Lab Environment | Technologies and infrastructure |
+| 🚨 Set Up| Azure and VM configuration |
+| 🔎 Investigation | Log analysis and threat hunting |
+| 🗺️ Attack Map | Visualization of attacker activity |
+| 🕵️ Threat Hunting | Proactive threat investigation |
+| ⚙️ Detection & Incidents | Rule tuning and incident creation |
 ---
-
+<a name="overview"></a>
 ## 📌 Overview
 
 <h2>Welcome to my SOC Analyst project! 👋</h2>
@@ -38,6 +41,7 @@ Below you can see the visualization that this project is going for
 | Threat Intelligence | VirusTotal / AbuseIPDB / MITRE ATT&CK |
 | Virtualization | Microsoft Azure |
 ---
+<a name="set-up"></a>
 
 ## 🚨 Set Up
 
@@ -86,5 +90,27 @@ This will allow outside hackers to try and access our honeypot.</p>
 <p>After this you need to install and configure Microsoft Sentinel. Make sure the settings have Windows Security Events via AMA from the content apps tab. This connector will inject Security Event Logs
 into your Log Analytics Workspace that we are about to create.</p>
 
-[Insert SIEM query]
-[Insert your SIEM query here]
+## Create Watchlist
+### Creating our Attack Map
+<p>Have ChatGPT create a .JSON file to create a attack map for Sentimental Watchlist. Copy and paste into advanced editor and save into a workbook, and you'll get a visual view of where the attacks are coming from.</p>
+
+<img width="1389" height="498" alt="AttackMap" src="https://github.com/user-attachments/assets/113578eb-5079-4b96-80de-040bdbb86c1f" />
+
+### Hunting the Hacker
+<p>You can then take the IP from the above picture and go to virustotal.com to get more information about the unidentified user. No vendors has alerted this IP, but we can see more information about their location from the image below.</p>
+
+<img width="659" height="698" alt="image" src="https://github.com/user-attachments/assets/02bfc284-27a1-490b-98f2-d7273c629959" />
+
+<p>We now want to convert these alerts into logs we can troubleshoot and assign for further investigation.</p>
+
+### Rule Tuning and Incident Creation
+
+<p>Go back into Microsoft Sentinel and go to the Incident Tab. Create a new rule and add the Mitre Att&ck ID to categorize incoming attacks. Each attack is specified under a identifier that is classified via Mitre that we can categorize any rule using https://attack.mitre.org/matrices/enterprise/. We can then get solutions how to prevent a certain attack and can search up known attack IPs and the organization it belongs to.</p>
+
+<img width="1454" height="904" alt="HackerDetected" src="https://github.com/user-attachments/assets/2edcf219-08fb-444b-a6d2-5f91439e30b2" />
+
+<p>We can see from this image that new reports are now getting classified as "Failed login attempts" where we can take ownership of the incident and investigate the attempt. </p>
+
+## What I've Learned
+
+<p>This project is a culmination of my time that I've spent learning on hackthebox.com. I have gained a strong foundational start in Microsoft Azure and ticket creation. I was able to create rules that would generate an incident that I could investigate. I then created an attack map within Sentinel that would geolocate an attackers IP. I plan on expanding upon my Microsoft Azure knowledge as it really is an all in one machine. In my current role, I already use Azure extensively, and this project really showed me a glimpse of the power that Azure holds.</p>
